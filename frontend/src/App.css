@@ -1656,3 +1656,209 @@ section {
 .guestbook [role="alert"] { color: #ff8b8b; }
 .project-load-status { padding: 1rem max(6vw, 1.25rem); }
 @media (max-width: 800px) { .guestbook-layout { grid-template-columns: 1fr; } .guestbook-heading { display: block; } .guestbook-heading > p { margin-top: 1rem; } }
+
+/* ───────────── Professional theme (Dec 2026) ─────────────
+   Quieter take inspired by benmross.com: near-black and off-white, one muted
+   accent, heavy sans display type, no saturated colour blocks. Delete this
+   block to get the previous look back. */
+
+.grain { opacity: 0.04; }
+
+.loader { background: var(--bg); color: var(--ink); }
+
+.blob { opacity: 0.22; filter: blur(120px); }
+.blob-b { opacity: 0.06; }
+
+.hero-name { letter-spacing: -0.045em; text-transform: none; }
+.name-line.outline { color: var(--muted); -webkit-text-stroke: 0; }
+.name-line.outline:hover { color: var(--ink); -webkit-text-stroke: 0; }
+.hero-lede { color: #bdbbb3; }
+
+.photo-frame {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.8);
+}
+
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary::before { background: var(--red); }
+.btn-primary:hover { color: var(--ink); }
+
+.marquee-item:nth-child(even) {
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.marquee + .marquee,
+.about + .marquee { transform: none; }
+
+::selection { background: var(--ink); color: var(--bg); }
+
+/* ───────────── UI rework (Dec 2026, v2) ─────────────
+   Restrained motion: an active-section pill in the nav, section rules that
+   draw in, a pointer spotlight, gradient card borders, image wipes, and a
+   quieter experience list. */
+
+/* Nav: sliding pill behind the current section */
+.nav-link {
+  position: relative;
+  height: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  overflow: visible;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.nav nav { gap: 4px; }
+.nav-link:hover,
+.nav-link.is-active { color: var(--ink); }
+.nav-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+.nav-link .nav-label::after { content: none; }
+.nav-link:hover .nav-label { transform: none; }
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(236, 235, 228, 0.09);
+  border: 1px solid var(--line);
+}
+
+/* Section tags: a rule that draws in before the label */
+.tag-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tag-line {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--red);
+  transform-origin: 0 50%;
+}
+
+/* Pointer spotlight */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-inner,
+.scroll-cue { position: relative; z-index: 1; }
+
+/* Hero lede: keep the cycling word on one clean line */
+.cycler { line-height: 1.25; padding-bottom: 0.08em; }
+
+/* Buttons: arrow nudges on hover */
+.btn-primary::after {
+  content: '→';
+  position: relative;
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-primary:hover::after { transform: translateX(4px); }
+
+/* Project cards: gradient border that follows the pointer */
+.project-card {
+  border-color: var(--line);
+  background: linear-gradient(180deg, #161618, #111113);
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 85%, white), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.project-card:hover { border-color: var(--line); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 1); }
+.project-card:hover::after { opacity: 1; }
+.card-glow {
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%);
+}
+.card-credit {
+  background: rgba(236, 235, 228, 0.07);
+  border: 1px solid var(--line);
+}
+.tags li { transition: border-color 0.3s, color 0.3s; }
+.project-card:hover .tags li { border-color: rgba(236, 235, 228, 0.25); }
+.more-card { transition: border-color 0.4s, background 0.4s; }
+
+/* About: images wipe in */
+.reveal-fill { width: 100%; height: 100%; }
+
+/* Experience: quiet panel with an accent bar instead of a full red fill */
+.exp-row::before {
+  background: linear-gradient(90deg, rgba(236, 235, 228, 0.05), rgba(236, 235, 228, 0.015));
+}
+.exp-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.exp-row.is-open::after { transform: scaleY(1); }
+.is-open .exp-when,
+.is-open .exp-where { color: var(--ink); }
+.is-open .exp-when { color: var(--red); }
+.is-open .exp-plus { color: var(--red); }
+.exp-detail span { color: #bdbbb3; }
+
+/* Guestbook: match the rest of the site */
+.guestbook {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 160px) var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.guestbook input,
+.guestbook textarea {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.guestbook input:focus,
+.guestbook textarea:focus {
+  outline: none;
+  border-color: rgba(236, 235, 228, 0.4);
+  box-shadow: 0 0 0 4px rgba(236, 235, 228, 0.06);
+}
+.guestbook-note {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  transition: border-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.guestbook-note:hover {
+  border-color: rgba(236, 235, 228, 0.28);
+  transform: translateY(-2px);
+}
+.guestbook-empty { border-color: var(--line); }
+.guestbook-list-heading button { color: var(--muted); }
+.guestbook-list-heading button:hover { color: var(--ink); }
+
+/* Contact: keep the spotlight under the content */
+.contact > *:not(.contact-bg):not(.spotlight) { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .nav-pill { display: none; }
+}

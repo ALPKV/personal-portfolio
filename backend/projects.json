@@ -1,5 +1,31 @@
 [
   {
+    "id": 8,
+    "title": "TerpCop",
+    "tagline": "A campus marketplace with live auctions",
+    "description": "A marketplace for UMD students to buy, sell and auction items with campus pickup. I built the first full frontend, about 8,000 lines of React and TypeScript, including a live auction panel that polls every 2 s and announces when you're leading, outbid or have won. Buyer-only order history sits behind FastAPI auth and a Postgres row-level-security policy, and moving the API onto Supabase's transaction pooler cut live request times by 42–79%. I coordinated four AI coding agents in parallel git worktrees, with file-ownership rules and checks before each merge.",
+    "credit": "Team of 4 · I built the frontend",
+    "links": [
+      {
+        "label": "Live demo",
+        "href": "https://terpcop-demo.vercel.app"
+      },
+      {
+        "label": "Code",
+        "href": "https://github.com/ALPKV/terpcop-demo"
+      }
+    ],
+    "art": "terpcop",
+    "accent": "#f5c518",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Supabase"
+    ]
+  },
+  {
     "id": 1,
     "title": "reScrub",
     "tagline": "Computer vision for surgical training",
@@ -24,6 +50,32 @@
       "Next.js",
       "TimescaleDB",
       "Docker"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "EveryMind Buildfest",
+    "tagline": "Survey feedback into actionable insights",
+    "description": "Our Team 17 project turns 1,299 training-survey responses into a reusable dashboard. A Python pipeline cleans inconsistent labels, calculates outcomes with confidence intervals, and groups written feedback into themes. Staff can load a new Excel export and rebuild the analysis in their browser with Pyodide, keeping the file on their device. Small-group suppression and independent numerical cross-checks support careful reporting.",
+    "credit": "Team 17 · Collaborative Buildfest project",
+    "links": [
+      {
+        "label": "Live dashboard",
+        "href": "https://team17-everymind.vercel.app"
+      },
+      {
+        "label": "Code",
+        "href": "https://github.com/ArushNo1/cbc-buildfest"
+      }
+    ],
+    "art": "buildfest",
+    "accent": "#e8102e",
+    "technologies": [
+      "Python",
+      "pandas",
+      "Pyodide",
+      "JavaScript",
+      "Data Analysis"
     ]
   },
   {
@@ -55,7 +107,7 @@
     "id": 3,
     "title": "Flipper",
     "tagline": "Every shot from a net session, clipped",
-    "description": "Grew out of Clip Farmer. Drop in an unedited net session and Flipper hears the crack of bat on ball, ignores talking, and cuts every shot into its own clip, ready to save or join into one highlights video. A ball tracker draws the delivery over the video and times its speed. It all runs in the browser with FFmpeg compiled to WebAssembly, so videos never leave the device and there is nothing to sign up for.",
+    "description": "Grew out of Clip Farmer. Drop in an unedited net session and Flipper hears the crack of bat on ball, ignores talking, and cuts every shot into its own clip, ready to save or join into one highlights video. It all runs in the browser with FFmpeg compiled to WebAssembly, so videos never leave the device and there is nothing to sign up for.",
     "links": [
       {
         "label": "Live site",
@@ -71,7 +123,6 @@
     "technologies": [
       "TypeScript",
       "Next.js",
-      "Computer Vision",
       "Signal Processing",
       "FFmpeg.wasm",
       "Vercel"

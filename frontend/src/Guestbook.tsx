@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import { SectionTag } from './components/effects'
 
 type Comment = { id: string; name: string; message: string; created_at: string; updated_at: string | null }
 type Tokens = Record<string, string>
@@ -93,7 +94,7 @@ export function Guestbook() {
 
   return <section id="guestbook" className="guestbook" aria-labelledby="guestbook-title">
     <div className="guestbook-heading">
-      <div><p className="section-tag">(04) Guestbook</p><h2 id="guestbook-title" className="section-title">Leave a little hello.</h2></div>
+      <div><SectionTag>(04) Guestbook</SectionTag><h2 id="guestbook-title" className="section-title">Leave a little hello.</h2></div>
       <p>Feedback, a project idea, or just a wave. I’d love to hear what brought you here.</p>
     </div>
     <div className="guestbook-layout">

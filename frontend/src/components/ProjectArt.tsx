@@ -1,4 +1,6 @@
 import type { Project } from '../data'
+import buildfestShot from '../assets/projects/buildfest-dashboard.png'
+import terpcopShot from '../assets/projects/terpcop-home.webp'
 import clipLoop from '../assets/projects/clipfarmer-loop.webp'
 import legspinMap from '../assets/projects/legspin-pitchmap.webp'
 import pingpongShot from '../assets/projects/pingpong-signin.webp'
@@ -8,6 +10,20 @@ import rescrubShot from '../assets/projects/rescrub-demo.webp'
 // small SVG + CSS loops for the ones that don't.
 export function ProjectArt({ art }: { art: Project['art'] }) {
   switch (art) {
+    case 'terpcop':
+      return (
+        <div className="art art-shot">
+          <img src={terpcopShot} alt="TerpCop home page: a UMD student marketplace with search and campus listings" loading="lazy" />
+          <span className="shot-label">Live demo · terpcop-demo.vercel.app</span>
+        </div>
+      )
+    case 'buildfest':
+      return (
+        <div className="art art-shot">
+          <img src={buildfestShot} alt="EveryMind training survey dashboard showing the Excel refresh workflow and summary of 1,299 responses" loading="lazy" />
+          <span className="shot-label">Team 17 · Browser-local survey analysis</span>
+        </div>
+      )
     case 'rescrub':
       return (
         <div className="art art-shot">

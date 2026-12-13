@@ -302,6 +302,10 @@ export function TiltCard({ children, className, accent }: { children: ReactNode;
       ref={ref}
       className={className}
       style={{ rotateX: rx, rotateY: ry, ['--accent' as string]: accent }}
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.9, ease }}
       onPointerMove={(e) => {
         const r = ref.current!.getBoundingClientRect()
         const px = (e.clientX - r.left) / r.width
@@ -319,4 +323,68 @@ export function TiltCard({ children, className, accent }: { children: ReactNode;
       {children}
     </motion.article>
   )
+}
+
+/** Section label with a rule that draws in when it scrolls into view. */
+export function SectionTag({ children }: { children: ReactNode }) {
+  return (
+    <motion.p
+      className="section-tag tag-rule"
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: '-10% 0px' }}
+    >
+      <motion.span
+        className="tag-line"
+        aria-hidden="true"
+        variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
+        transition={{ duration: 0.9, ease }}
+      />
+      <motion.span
+        variants={{ hidden: { opacity: 0, x: -12 }, shown: { opacity: 1, x: 0 } }}
+        transition={{ duration: 0.7, ease, delay: 0.25 }}
+      >
+        {children}
+      </motion.span>
+    </motion.p>
+  )
+}
+
+/** Wipes an image in from the bottom the first time it scrolls into view. */
+export function ImageReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+      viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ duration: 1.2, ease, delay }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Soft light that follows the pointer across its parent section. */
+export function Spotlight() {
+  const ref = useRef<HTMLDivElement>(null)
+  const x = useSpring(0, { stiffness: 80, damping: 20 })
+  const y = useSpring(0, { stiffness: 80, damping: 20 })
+  const reduced = useReducedMotion()
+  useEffect(() => {
+    const parent = ref.current?.parentElement
+    if (!parent || reduced || !window.matchMedia('(pointer: fine)').matches) return
+    const move = (e: PointerEvent) => {
+      const r = parent.getBoundingClientRect()
+      x.set(e.clientX - r.left)
+      y.set(e.clientY - r.top)
+    }
+    parent.addEventListener('pointermove', move)
+    return () => parent.removeEventListener('pointermove', move)
+  }, [x, y, reduced])
+  const bg = useTransform(
+    [x, y] as never,
+    ([lx, ly]: number[]) => `radial-gradient(600px circle at ${lx}px ${ly}px, rgba(236,235,228,0.06), transparent 65%)`,
+  )
+  return <motion.div ref={ref} className="spotlight" aria-hidden="true" style={{ background: bg }} />
 }

@@ -1,13 +1,13 @@
 :root {
-  --bg: #0a0a0b;
-  --bg-2: #121214;
-  --ink: #f2ede4;
-  --muted: #8d877d;
-  --line: rgba(242, 237, 228, 0.12);
-  --red: #e8102e;
+  --bg: #0c0c0d;
+  --bg-2: #141416;
+  --ink: #ecebe4;
+  --muted: #8d8b84;
+  --line: rgba(236, 235, 228, 0.14);
+  --red: #d6453d;
 
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-serif: 'Archivo', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --gutter: clamp(16px, 4vw, 56px);

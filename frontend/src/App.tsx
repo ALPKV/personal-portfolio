@@ -11,16 +11,19 @@ import {
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import './App.css'
 import blazer from './assets/photos/blazer.webp'
-import headshot from './assets/photos/headshot.webp'
+import headshot from './assets/photos/headshot-linkedin.webp'
 import lions from './assets/photos/lions-squad.webp'
 import {
   Counter,
   Cursor,
+  ImageReveal,
   Loader,
   Magnetic,
   Reveal,
   ScrollProgress,
+  SectionTag,
   SplitText,
+  Spotlight,
   TiltCard,
   VelocityMarquee,
   WordCycler,
@@ -45,14 +48,30 @@ function useMediaQuery(query: string) {
   return matches
 }
 
+const NAV_LINKS = [
+  ['Work', '#work'],
+  ['About', '#about'],
+  ['Experience', '#experience'],
+  ['Guestbook', '#guestbook'],
+  ['Contact', '#contact'],
+] as const
+
 function Nav() {
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState<string | null>(null)
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
     setHidden(y > prev && y > 300)
     setScrolled(y > 40)
+    // The section whose top has passed the upper third of the screen is the current one.
+    let current: string | null = null
+    for (const [, href] of NAV_LINKS) {
+      const el = document.querySelector(href)
+      if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) current = href
+    }
+    setActive(current)
   })
   return (
     <motion.header
@@ -64,15 +83,17 @@ function Nav() {
         AL<span>.</span>
       </a>
       <nav aria-label="Main navigation">
-        {[
-          ['Work', '#work'],
-          ['About', '#about'],
-          ['Experience', '#experience'],
-          ['Guestbook', '#guestbook'],
-          ['Contact', '#contact'],
-        ].map(([label, href]) => (
-          <a key={href} href={href} className="nav-link">
-            <span data-text={label}>{label}</span>
+        {NAV_LINKS.map(([label, href]) => (
+          <a
+            key={href}
+            href={href}
+            className={`nav-link ${active === href ? 'is-active' : ''}`}
+            aria-current={active === href ? 'location' : undefined}
+          >
+            {active === href && (
+              <motion.span className="nav-pill" layoutId="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+            )}
+            <span className="nav-label" data-text={label}>{label}</span>
           </a>
         ))}
       </nav>
@@ -102,6 +123,7 @@ function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section className="hero" id="top" ref={ref}>
+      <Spotlight />
       <div className="hero-bg" aria-hidden="true">
         <div className="blob blob-a" />
         <div className="blob blob-b" />
@@ -217,7 +239,7 @@ function Work() {
     >
       <div className="work-sticky">
         <div className="work-head">
-          <p className="section-tag">(01) Selected work</p>
+          <SectionTag>(01) Selected work</SectionTag>
           <SplitText as="h2" text="Things I’ve built" className="section-title" />
           {wide && (
             <div className="work-progress">
@@ -295,15 +317,19 @@ function About() {
     <section id="about" className="about" ref={ref}>
       <div className="about-photos">
         <motion.figure className="about-photo photo-lions" style={{ y: y1, rotate: rot }} data-cursor="Lions">
-          <img src={lions} alt="Aathyanth in a Fort Lauderdale Lions jersey, Minor League Cricket squad announcement" loading="lazy" />
+          <ImageReveal className="reveal-fill">
+            <img src={lions} alt="Aathyanth in a Fort Lauderdale Lions jersey, Minor League Cricket squad announcement" loading="lazy" />
+          </ImageReveal>
         </motion.figure>
         <motion.figure className="about-photo photo-blazer" style={{ y: y2 }}>
-          <img src={blazer} alt="Aathyanth in a yellow blazer at a ceremony" loading="lazy" />
+          <ImageReveal className="reveal-fill" delay={0.2}>
+            <img src={blazer} alt="Aathyanth in a yellow blazer at a ceremony" loading="lazy" />
+          </ImageReveal>
         </motion.figure>
       </div>
 
       <div className="about-copy">
-        <p className="section-tag">(02) About</p>
+        <SectionTag>(02) About</SectionTag>
         <SplitText as="h2" text="Two pitches, one mindset." className="section-title" />
         <Reveal>
           <p className="about-lede">
@@ -315,7 +341,7 @@ function About() {
         <Reveal delay={0.1}>
           <p>
             I play for the Fort Lauderdale Lions in Minor League Cricket as a leg-spinning all-rounder. A lot of my
-            projects start there: practice film turned into Clip Farmer, and questions about my own bowling turned
+            projects start there: practice film turned into Flipper, and questions about my own bowling turned
             into a Hawk-Eye data study. Competing taught me discipline and how to adapt under pressure. Teaching kids
             to code at Code Ninjas taught me to explain things clearly.
           </p>
@@ -370,7 +396,7 @@ function Experience() {
   const [open, setOpen] = useState<number | null>(0)
   return (
     <section id="experience" className="experience">
-      <p className="section-tag">(03) Experience</p>
+      <SectionTag>(03) Experience</SectionTag>
       <SplitText as="h2" text="Where I’ve put in the reps" className="section-title" />
       <ol className="exp-list">
         {experience.map((e, i) => (
@@ -424,7 +450,8 @@ function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="contact-bg" aria-hidden="true" />
-      <p className="section-tag">(05) Contact</p>
+      <Spotlight />
+      <SectionTag>(05) Contact</SectionTag>
       <h2 className="contact-title">
         <SplitText text="Let’s build" className="contact-line" />
         <SplitText text="something." className="contact-line accent" delay={0.25} />

@@ -9,7 +9,7 @@ export type Project = {
   credit?: string
   tags: string[]
   links: { label: string; href: string }[]
-  art: 'rescrub' | 'pingpong' | 'clips' | 'legspin' | 'bot' | 'alerts'
+  art: 'rescrub' | 'pingpong' | 'clips' | 'legspin' | 'bot' | 'alerts' | 'buildfest' | 'terpcop'
   accent: string
 }
 
@@ -17,7 +17,7 @@ export const profile = {
   name: 'Aathyanth Lekshman',
   first: 'Aathyanth',
   last: 'Lekshman',
-  email: 'alekshman@terpmail.umd.edu',
+  email: 'alekshma@terpmail.umd.edu',
   linkedin: 'https://www.linkedin.com/in/aathyanth-lekshman/',
   github: 'https://github.com/ALPKV',
   school: 'University of Maryland',
