@@ -3,8 +3,8 @@
     "id": 8,
     "title": "TerpCop",
     "tagline": "A campus marketplace with live auctions",
-    "description": "A marketplace for UMD students to buy, sell and auction items with campus pickup. I built the first full frontend, about 8,000 lines of React and TypeScript, including a live auction panel that polls every 2 s and announces when you're leading, outbid or have won. Buyer-only order history sits behind FastAPI auth and a Postgres row-level-security policy, and moving the API onto Supabase's transaction pooler cut live request times by 42–79%. I coordinated four AI coding agents in parallel git worktrees, with file-ownership rules and checks before each merge.",
-    "credit": "Team of 4 · I built the frontend",
+    "description": "A marketplace for UMD students to buy, sell and auction items with campus pickup. I built nearly all of it end to end: the React and TypeScript frontend (about 8,000 lines), the FastAPI endpoints, the Postgres database and its migrations, and the storage buckets for item images. A live auction panel polls every 2 s and announces when you're leading, outbid or have won. Buyer-only order history sits behind FastAPI auth and a Postgres row-level-security policy, and moving the API onto Supabase's transaction pooler cut live request times by 42–79%. I coordinated four AI coding agents in parallel git worktrees, with file-ownership rules and checks before each merge.",
+    "credit": "Team of 4 · I built nearly all of it",
     "links": [
       {
         "label": "Live demo",
