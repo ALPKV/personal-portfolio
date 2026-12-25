@@ -40,7 +40,7 @@ On Vercel, add `/api` before these endpoint paths.
 
 ## Temporary data
 
-Comments remain in memory only, with no database or email delivery. A server restart or another serverless instance can yield a different or empty guestbook. Ownership tokens stay in the current browser tab's session. The form explicitly tells visitors their name/comment will be public and temporary. Use the email link for private contact.
+Comments remain in memory only, with no database or email delivery. A server restart or another serverless instance can yield a different or empty guestbook. Ownership tokens stay in the current browser tab's session. The form explicitly tells visitors their name/comment will be public and temporary. Use the LinkedIn profile for direct messages.
 
 ## Verification
 
