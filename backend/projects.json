@@ -3,13 +3,9 @@
     "id": 8,
     "title": "TerpCop",
     "tagline": "A campus marketplace with live auctions",
-    "description": "A marketplace for UMD students to buy, sell and auction items with campus pickup. I built nearly all of it end to end: the React and TypeScript frontend (about 8,000 lines), the FastAPI endpoints, the Postgres database and its migrations, and the storage buckets for item images. A live auction panel polls every 2 s and announces when you're leading, outbid or have won. Buyer-only order history sits behind FastAPI auth and a Postgres row-level-security policy, and moving the API onto Supabase's transaction pooler cut live request times by 42–79%. I coordinated four AI coding agents in parallel git worktrees, with file-ownership rules and checks before each merge.",
-    "credit": "Team of 4 · I built nearly all of it",
+    "description": "Built the React and TypeScript frontend for a four-person campus marketplace team, including a live auction panel. Implemented buyer-only order history and helped move the API to Supabase’s transaction pooler.",
+    "credit": "Team of four · Frontend, orders and API performance",
     "links": [
-      {
-        "label": "Live demo",
-        "href": "https://terpcop-demo.vercel.app"
-      },
       {
         "label": "Code",
         "href": "https://github.com/ALPKV/terpcop-demo"
@@ -26,16 +22,53 @@
     ]
   },
   {
+    "id": 10,
+    "title": "STUMPS",
+    "tagline": "A faster way to score each ball",
+    "description": "Contributed scoring and match-format changes to a collaborative cricket scorer, including runs-first entry, extras and wickets, indoor format support, and a Node.js startup fix.",
+    "art": "scorecard",
+    "accent": "#fdcc50",
+    "technologies": [
+      "JavaScript",
+      "Node.js",
+      "Product"
+    ],
+    "links": [
+      {
+        "label": "Visit STUMPS",
+        "href": "https://cricketscorers.com"
+      }
+    ],
+    "credit": "Collaborative project · Scoring and hosting contributions"
+  },
+  {
+    "id": 3,
+    "title": "Flipper",
+    "tagline": "Every shot from a net session, clipped",
+    "description": "Rebuilt a cricket video clipper to process footage locally in the browser. In two labeled sessions, the default audio-peak detector found 37 of 40 plays with no false positives.",
+    "links": [
+      {
+        "label": "Code",
+        "href": "https://github.com/ALPKV/Flipper"
+      }
+    ],
+    "art": "clips",
+    "accent": "#e8102e",
+    "technologies": [
+      "TypeScript",
+      "Next.js",
+      "Signal Processing",
+      "FFmpeg.wasm",
+      "Vercel"
+    ]
+  },
+  {
     "id": 1,
     "title": "reScrub",
     "tagline": "Computer vision for surgical training",
-    "description": "Flags breaks in sterile technique in practice-surgery video from a single camera. A 7-stage GPU pipeline tracks anonymized staff, hands and sterile surfaces, uses depth to tell hovering from touching, and outputs timestamped findings for instructors to review.",
-    "credit": "Co-built with Abhiraam Kandula",
+    "description": "Built the front end on a two-person surgical-training project. Integrated draft incident reports and reviewed API-key handling and database access controls.",
+    "credit": "Team of two · Frontend and security review",
     "links": [
-      {
-        "label": "Live site",
-        "href": "https://rescrub.health"
-      },
       {
         "label": "Code",
         "href": "https://github.com/ALPKV/reScrub"
@@ -53,16 +86,33 @@
     ]
   },
   {
+    "id": 9,
+    "title": "Résumé Workflow",
+    "tagline": "From experience library to a tailored résumé",
+    "description": "A local tool that turns a verified experience library into a résumé. Select the projects and roles you want to feature and export a print-ready page without sending your data anywhere.",
+    "art": "workflow",
+    "accent": "#fdcc50",
+    "technologies": [
+      "Python",
+      "CLI",
+      "HTML",
+      "Local-first"
+    ],
+    "links": [
+      {
+        "label": "View the public repo",
+        "href": "https://github.com/ALPKV/resume-workflow-public"
+      }
+    ],
+    "credit": "Built to keep public work separate from private applications"
+  },
+  {
     "id": 7,
     "title": "EveryMind Buildfest",
     "tagline": "Survey feedback into actionable insights",
-    "description": "Our Team 17 project turns 1,299 training-survey responses into a reusable dashboard. A Python pipeline cleans inconsistent labels, calculates outcomes with confidence intervals, and groups written feedback into themes. Staff can load a new Excel export and rebuild the analysis in their browser with Pyodide, keeping the file on their device. Small-group suppression and independent numerical cross-checks support careful reporting.",
+    "description": "Contributed to a team browser-local dashboard for training-survey analysis. The project processed 1,299 responses, and supports refreshing the analysis from an Excel export without uploading the file.",
     "credit": "Team 17 · Collaborative Buildfest project",
     "links": [
-      {
-        "label": "Live dashboard",
-        "href": "https://team17-everymind.vercel.app"
-      },
       {
         "label": "Code",
         "href": "https://github.com/ArushNo1/cbc-buildfest"
@@ -79,15 +129,32 @@
     ]
   },
   {
+    "id": 4,
+    "title": "Leg-spin Length Study",
+    "tagline": "Does length predict runs?",
+    "description": "Analyzed 17,848 Hawk-Eye-tracked deliveries. Used match-grouped cross-validation and reported that the linear model did not beat the baselines.",
+    "links": [
+      {
+        "label": "Code",
+        "href": "https://github.com/ALPKV/legspin-length-runs"
+      }
+    ],
+    "art": "legspin",
+    "accent": "#e8102e",
+    "technologies": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "LaTeX"
+    ]
+  },
+  {
     "id": 2,
     "title": "PFH Ping Pong League",
     "tagline": "A dorm league, run like a pro tour",
     "description": "Scan a QR code, play, confirm. Elo rankings, seasons and double-elimination brackets for 2–128 players. Game logic lives in Postgres functions behind row-level security, and every result needs an opponent or referee to confirm it.",
     "links": [
-      {
-        "label": "Live site",
-        "href": "https://ping-pong-eight-orcin.vercel.app"
-      },
       {
         "label": "Code",
         "href": "https://github.com/ALPKV/pfh-ping-pong"
@@ -104,50 +171,33 @@
     ]
   },
   {
-    "id": 3,
-    "title": "Flipper",
-    "tagline": "Every shot from a net session, clipped",
-    "description": "Grew out of Clip Farmer. Drop in an unedited net session and Flipper hears the crack of bat on ball, ignores talking, and cuts every shot into its own clip, ready to save or join into one highlights video. It all runs in the browser with FFmpeg compiled to WebAssembly, so videos never leave the device and there is nothing to sign up for.",
-    "links": [
-      {
-        "label": "Live site",
-        "href": "https://flipper-cricket.vercel.app"
-      },
-      {
-        "label": "Code",
-        "href": "https://github.com/ALPKV/Flipper"
-      }
-    ],
-    "art": "clips",
-    "accent": "#e8102e",
+    "id": 11,
+    "title": "Fieldwork",
+    "tagline": "A local learning workspace",
+    "description": "Built a local-first learning workspace with software, electronics, cybersecurity and AI/ML tracks and downloadable Python practice packs. The source is private.",
+    "art": "workflow",
+    "accent": "#fdcc50",
     "technologies": [
+      "React",
       "TypeScript",
-      "Next.js",
-      "Signal Processing",
-      "FFmpeg.wasm",
-      "Vercel"
-    ]
+      "Vite",
+      "Accessibility"
+    ],
+    "links": []
   },
   {
-    "id": 4,
-    "title": "Leg-spin Length Study",
-    "tagline": "Does length predict runs?",
-    "description": "I bowl leg spin, so I audited 17,848 Hawk-Eye-tracked IPL leg-spin deliveries. Good length conceded 1.16 runs a ball against 1.98 for very short. Then I caught leakage in my own split, rebuilt it with match-grouped cross-validation, and reported that a linear model doesn’t beat the baselines.",
-    "links": [
-      {
-        "label": "Code",
-        "href": "https://github.com/ALPKV/legspin-length-runs"
-      }
-    ],
-    "art": "legspin",
-    "accent": "#e8102e",
+    "id": 12,
+    "title": "Krish",
+    "tagline": "A coding work board with review gates",
+    "description": "Built a coding work board around Claude Code to break down tasks, isolate work in Git branches, and review changes before opening a pull request. The source is private.",
+    "art": "workflow",
+    "accent": "#fdcc50",
     "technologies": [
       "Python",
-      "pandas",
-      "NumPy",
-      "scikit-learn",
-      "LaTeX"
-    ]
+      "Git",
+      "Developer tools"
+    ],
+    "links": []
   },
   {
     "id": 5,

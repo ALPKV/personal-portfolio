@@ -9,7 +9,7 @@ export type Project = {
   credit?: string
   tags: string[]
   links: { label: string; href: string }[]
-  art: 'rescrub' | 'pingpong' | 'clips' | 'legspin' | 'bot' | 'alerts' | 'buildfest' | 'terpcop'
+  art: 'rescrub' | 'pingpong' | 'clips' | 'legspin' | 'bot' | 'alerts' | 'buildfest' | 'terpcop' | 'scorecard' | 'workflow'
   accent: string
 }
 
@@ -17,7 +17,6 @@ export const profile = {
   name: 'Aathyanth Lekshman',
   first: 'Aathyanth',
   last: 'Lekshman',
-  email: 'alekshma@terpmail.umd.edu',
   linkedin: 'https://www.linkedin.com/in/aathyanth-lekshman/',
   github: 'https://github.com/ALPKV',
   school: 'University of Maryland',
@@ -56,7 +55,7 @@ export const education = {
   school: 'University of Maryland, College Park',
   degree: 'B.S. Computer Engineering',
   honors: 'ACES Cybersecurity Honors Program',
-  grad: 'Expected May 2029',
+  grad: 'Expected May 2028',
   awards: [
     'Senator Katie Fry Hester Scholarship',
     'District 4B House of Delegates Scholarship',
@@ -94,14 +93,14 @@ export const experience = [
   {
     when: 'Mar 2026 — Now',
     what: 'Coding Instructor',
-    where: 'Code Ninjas · Ellicott City, MD',
+    where: 'Code Ninjas',
     detail:
       'Teach Python, JavaScript and MakeCode to 20+ students ages 7–16, from block-based projects up to text-based code, and teach them a repeatable way to find their own bugs.',
   },
   {
     when: 'Sep 2025 — Jun 2026',
     what: 'Private Math Tutor',
-    where: 'Self-employed · Ellicott City, MD',
+    where: 'Self-employed',
     detail: 'Taught trigonometry to 9th and 10th graders, planning each lesson from diagnostic assessments and weekly progress reviews.',
   },
   {
@@ -149,7 +148,7 @@ export const leadership = [
 
 export const stats = [
   { value: 7, label: 'stage GPU vision pipeline in reScrub', prefix: '', suffix: '' },
-  { value: 97, label: 'less time reviewing practice footage', prefix: '', suffix: '%' },
+  { value: 37, label: 'of 40 plays found in two labeled sessions', prefix: '', suffix: '' },
   { value: 17848, label: 'Hawk-Eye deliveries analyzed', prefix: '', suffix: '' },
   { value: 40, label: 'members in the club I co-founded', prefix: '', suffix: '+' },
 ]

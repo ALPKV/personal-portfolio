@@ -10,11 +10,29 @@ import rescrubShot from '../assets/projects/rescrub-demo.webp'
 // small SVG + CSS loops for the ones that don't.
 export function ProjectArt({ art }: { art: Project['art'] }) {
   switch (art) {
+    case 'scorecard':
+      return (
+        <div className="art art-alerts" aria-hidden="true">
+          <div className="toast">STUMPS · Match setup</div>
+          <div className="toast">01 / Match format</div>
+          <div className="toast">02 / Toss and players</div>
+          <div className="cron">03 / Score ball by ball</div>
+        </div>
+      )
+    case 'workflow':
+      return (
+        <div className="art art-alerts" aria-hidden="true">
+          <div className="toast">01 / Source</div>
+          <div className="toast">02 / Select</div>
+          <div className="toast">03 / Review</div>
+          <div className="cron">Local workspace</div>
+        </div>
+      )
     case 'terpcop':
       return (
         <div className="art art-shot">
           <img src={terpcopShot} alt="TerpCop home page: a UMD student marketplace with search and campus listings" loading="lazy" />
-          <span className="shot-label">Live demo · terpcop-demo.vercel.app</span>
+          <span className="shot-label">TerpCop · Homepage capture</span>
         </div>
       )
     case 'buildfest':
@@ -29,14 +47,14 @@ export function ProjectArt({ art }: { art: Project['art'] }) {
         <div className="art art-shot">
           <img src={rescrubShot} alt="reScrub review workspace showing labeled surfaces, tracked hands and a flagged finding" loading="lazy" />
           <div className="scanline" />
-          <span className="shot-label">Demo review · rescrub.health</span>
+          <span className="shot-label">reScrub · Review interface</span>
         </div>
       )
     case 'pingpong':
       return (
         <div className="art art-shot">
           <img src={pingpongShot} alt="PFH Ping Pong League sign-in page" loading="lazy" />
-          <span className="shot-label">Live · Vercel</span>
+          <span className="shot-label">PFH Ping Pong · Sign-in</span>
         </div>
       )
     case 'clips':

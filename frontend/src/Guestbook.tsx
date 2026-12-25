@@ -100,7 +100,7 @@ export function Guestbook() {
     <div className="guestbook-layout">
       <div className="guestbook-compose">
         <h3>{editing ? 'Edit your comment' : 'Sign the guestbook'}</h3>
-        <p id="guestbook-disclosure">Your name and comment will be public. This is a temporary homework demo: comments can disappear when the server restarts. For a private message, <a href="mailto:alekshman@terpmail.umd.edu">email me</a>.</p>
+        <p id="guestbook-disclosure">Your name and comment will be public. This is a temporary homework demo: comments can disappear when the server restarts. For a private message, <a href="https://www.linkedin.com/in/aathyanth-lekshman/" target="_blank" rel="noreferrer">message me on LinkedIn</a>.</p>
         <form id="guestbook-form" key={editing?.id ?? 'new'} onSubmit={submit} aria-describedby="guestbook-disclosure">
           <label>Your name<input name="name" autoComplete="name" required maxLength={60} defaultValue={editing?.name ?? ''} /></label>
           <label>Your comment<textarea name="message" required maxLength={1000} rows={5} defaultValue={editing?.message ?? ''} placeholder="Say hello…" /></label>

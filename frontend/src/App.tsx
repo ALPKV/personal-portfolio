@@ -35,7 +35,7 @@ import { ease } from './motion'
 import { education, experience, leadership, profile, skills, stats } from './data'
 
 const CricketBall = lazy(() => import('./components/CricketBall'))
-const RESUME = '/Aathyanth_Lekshman_Resume.pdf'
+const RESUME = `${import.meta.env.BASE_URL}Aathyanth_Lekshman_Resume.pdf`
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
@@ -143,7 +143,7 @@ function Hero({ ready }: { ready: boolean }) {
           </motion.h1>
 
           <motion.p className="hero-lede" {...show(0.8)}>
-            Computer engineer at <strong>UMD</strong> who builds{' '}
+            Computer engineering student at <strong>UMD</strong> who builds{' '}
             <WordCycler words={profile.roles} />
             <br />
             and plays pro cricket for the <strong>Fort Lauderdale Lions</strong>.
@@ -156,7 +156,7 @@ function Hero({ ready }: { ready: boolean }) {
               </a>
             </Magnetic>
             <Magnetic>
-              <a href={`mailto:${profile.email}`} className="btn btn-ghost">
+              <a href="#contact" className="btn btn-ghost">
                 Say hello
               </a>
             </Magnetic>
@@ -173,7 +173,7 @@ function Hero({ ready }: { ready: boolean }) {
             <img src={headshot} alt="Portrait of Aathyanth Lekshman" fetchPriority="high" />
             <div className="photo-sticker">
               <span>CMPE</span>
-              <span>’29</span>
+              <span>’28</span>
             </div>
           </motion.div>
           <motion.div
@@ -275,7 +275,7 @@ function Work() {
                     </a>
                   ))
                 ) : (
-                  <span className="muted">Project #{p.id}</span>
+                  <span className="muted">No public link</span>
                 )}
               </div>
             </TiltCard>
@@ -437,16 +437,6 @@ function Experience() {
 }
 
 function Contact() {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch {
-      window.location.href = `mailto:${profile.email}`
-    }
-  }
   return (
     <section id="contact" className="contact">
       <div className="contact-bg" aria-hidden="true" />
@@ -457,30 +447,14 @@ function Contact() {
         <SplitText text="something." className="contact-line accent" delay={0.25} />
       </h2>
       <p className="contact-sub">
-        Internships, projects, or a net session. My inbox is open.
+        For internships, projects, or a net session, find me on LinkedIn or GitHub.
       </p>
       <div className="contact-actions">
-        <Magnetic strength={0.5}>
-          <button className="email-orb" onClick={copy} data-cursor={copied ? 'Copied!' : 'Copy'}>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={copied ? 'y' : 'n'}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                transition={{ duration: 0.25 }}
-              >
-                {copied ? 'Copied ✓' : profile.email}
-              </motion.span>
-            </AnimatePresence>
-          </button>
-        </Magnetic>
         <div className="socials">
           {[
             ['LinkedIn', profile.linkedin],
             ['GitHub', profile.github],
             ['Résumé', RESUME],
-            ['Email', `mailto:${profile.email}`],
           ].map(([label, href]) => (
             <a key={label} href={href} target={href.startsWith('http') || href.endsWith('.pdf') ? '_blank' : undefined} rel="noreferrer" className="social">
               <span>{label}</span>
@@ -491,7 +465,6 @@ function Contact() {
       </div>
       <footer className="footer">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>College Park, MD</span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </section>
@@ -501,6 +474,7 @@ function Contact() {
 export default function App() {
   const [ready, setReady] = useState(false)
   const reduced = useReducedMotion()
+  const showPage = ready || Boolean(reduced)
   const done = useCallback(() => setReady(true), [])
 
   useEffect(() => {
@@ -510,18 +484,19 @@ export default function App() {
   }, [reduced])
 
   useEffect(() => {
-    document.body.style.overflow = ready ? '' : 'hidden'
-  }, [ready])
+    document.body.style.overflow = showPage ? '' : 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [showPage])
 
   return (
     <>
-      <AnimatePresence>{!ready && <Loader onDone={done} />}</AnimatePresence>
+      <AnimatePresence>{!showPage && <Loader onDone={done} />}</AnimatePresence>
       <Cursor />
       <ScrollProgress />
       <div className="grain" aria-hidden="true" />
       <Nav />
       <main>
-        <Hero ready={ready} />
+        <Hero ready={showPage} />
         <VelocityMarquee items={skills} />
         <Work />
         <Stats />
