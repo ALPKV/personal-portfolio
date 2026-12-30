@@ -55,7 +55,6 @@ export const education = {
   school: 'University of Maryland, College Park',
   degree: 'B.S. Computer Engineering',
   honors: 'ACES Cybersecurity Honors Program',
-  grad: 'Expected May 2029',
   awards: [
     'Senator Katie Fry Hester Scholarship',
     'District 4B House of Delegates Scholarship',

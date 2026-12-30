@@ -173,7 +173,7 @@ function Hero({ ready }: { ready: boolean }) {
             <img src={headshot} alt="Portrait of Aathyanth Lekshman" fetchPriority="high" />
             <div className="photo-sticker">
               <span>CMPE</span>
-              <span>’28</span>
+              <span>UMD</span>
             </div>
           </motion.div>
           <motion.div
@@ -355,7 +355,6 @@ function About() {
                 {education.degree} · {education.honors}
               </p>
             </div>
-            <span className="edu-grad">{education.grad}</span>
           </div>
           <div className="edu-awards">
             {education.awards.map((a) => (

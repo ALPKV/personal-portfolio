@@ -3,8 +3,8 @@
     "id": 8,
     "title": "TerpCop",
     "tagline": "A campus marketplace with live auctions",
-    "description": "Built the React and TypeScript frontend for a four-person campus marketplace team, including a live auction panel. Implemented buyer-only order history and helped move the API to Supabase’s transaction pooler.",
-    "credit": "Team of four · Frontend, orders and API performance",
+    "description": "Built the frontend foundation and about half the code for a four-person hackathon marketplace, including a live auction panel and private purchase history. Set up its hosted database and image storage, and directed teammates’ AI agents through a shared prompt doc.",
+    "credit": "Team of four · Frontend, database setup and AI agents",
     "links": [
       {
         "label": "Code",
